@@ -1,17 +1,27 @@
 
 from fastapi import FastAPI
-from app.api import health, auth
+
+from app.api.health import router as health_router
+from app.api.v1.router import api_router
 
 app = FastAPI(
-    title="KnowledgeDesk AI",
-    description="Enterprise Document Intelligence Platform",
+    title="FastAPI Starter Template",
+    description="Reusable FastAPI backend starter",
     version="1.0.0"
 )
-app.include_router(health.router)
-app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
+
+
 @app.get("/")
-def home():
+def root():
     return {
-        "message": "Welcome to KnowledgeDesk AI",
+        "message": "Welcome to FastAPI Starter Template",
         "status": "Running"
     }
+
+
+app.include_router(health_router)
+
+app.include_router(
+    api_router,
+    prefix="/api/v1"
+)

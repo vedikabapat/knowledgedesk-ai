@@ -74,6 +74,6 @@ http://127.0.0.1:8000/docs
 |---|---|---|
 | GET | / | Application status |
 | GET | /health | Health check |
-| POST | /api/auth/register | User registration |
-| POST | /api/auth/login | User login |
-| GET | /api/auth/me | Current user profile |
+| POST | POST /api/v1/auth/register | User registration |
+| POST | /api/v1/auth/login | User login |
+| GET | /api/v1/auth/me | Current user profile |
