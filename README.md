@@ -1,5 +1,5 @@
 
-# FastAPI Starter Template
+# Knowledge Desk Ai
 
 A reusable Python FastAPI backend starter template.
 

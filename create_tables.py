@@ -1,6 +1,5 @@
-
 from app.core.database import engine, Base
-from app.models.user import User
+from app.models import User, Document
 
 Base.metadata.create_all(bind=engine)
 

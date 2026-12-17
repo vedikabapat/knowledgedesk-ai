@@ -1,20 +1,8 @@
+from app.services.text_extraction_service import extract_pages
 
-from sqlalchemy import text
-from app.core.database import engine
+pages = extract_pages("uploads/83dad21444b947349fac3bc0609b9d39.pdf")
 
-try:
-    with engine.connect() as connection:
-
-        result = connection.execute(
-            text("SELECT current_user, current_database()")
-        )
-
-        row = result.fetchone()
-
-        print("Database connection successful!")
-        print("PostgreSQL User:", row[0])
-        print("Database Name:", row[1])
-
-except Exception as error:
-    print("Database connection failed!")
-    print(error)
+for page in pages[5:8]:
+    print(f"\n--- Page {page['page_number']} ---")
+    print("Text length:", len(page["text"]))
+    print(page["text"][:500])

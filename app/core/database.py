@@ -6,7 +6,7 @@ from app.core.config import settings
 
 
 # Create database engine
-engine = create_engine(settings.DATABASE_URL)
+engine = create_engine(settings.database_url)
 
 
 # Create database session factory
