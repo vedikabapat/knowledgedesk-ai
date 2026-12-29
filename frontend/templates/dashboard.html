@@ -1,0 +1,213 @@
+ 
+{% extends "app_layout.html" %}
+
+{% block page_heading %}
+Dashboard
+{% endblock %}
+
+{% block page_content %}
+
+<div class="dashboard-container">
+
+    <div class="mb-4">
+        <h4>Welcome to KnowledgeDesk AI</h4>
+        <p class="text-muted">
+            Manage your documents and videos, and get answers using AI.
+        </p>
+    </div>
+
+    <!-- 1. Document Upload -->
+    <section class="dashboard-section dashboard-area mb-4">
+
+        <h5>1. Upload Document</h5>
+        <p class="text-muted">Upload a PDF document to start asking questions.</p>
+
+        <div id="uploadArea" class="upload-area">
+
+            <input type="file"
+                   id="documentFile"
+                   accept=".pdf"
+                   hidden>
+
+            <p>Drag and drop your PDF here or browse files.</p>
+
+            <input type="text"
+                   name="filename"
+                   id="file_name"
+                   placeholder="Enter document title"
+                   class="form-control mb-3">
+
+            <button type="button"
+                    id="browseFiles"
+                    class="btn btn-primary">
+                Browse Files
+            </button>
+
+        </div>
+
+        <div id="uploadProgress"
+             class="dashboard-card mt-3"
+             style="display:none;">
+
+            <div class="d-flex align-items-center gap-3">
+                <div class="spinner-border text-primary"></div>
+
+                <div>
+                    <h6 id="uploadStatusTitle">Uploading document...</h6>
+                    <p id="uploadStatusMessage" class="text-muted mb-0">
+                        Please wait.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="uploadSuccess"
+             class="alert alert-success mt-3"
+             style="display:none;">
+
+            <h6>
+                <i class="bi bi-check-circle"></i>
+                Document ready!
+            </h6>
+
+            <p class="mb-2">
+                Your document has been parsed successfully.
+                You can now ask questions!
+            </p>
+
+            <button type="button"
+                    id="askDocumentQuestions"
+                    class="btn btn-primary btn-sm">
+                Ask Questions
+            </button>
+
+        </div>
+
+        <div id="uploadError"
+             class="alert alert-danger mt-3"
+             style="display:none;">
+        </div>
+
+    </section>
+
+
+    <!-- 2. Video Upload -->
+    <section class="dashboard-section dashboard-area mb-4">
+
+        <h5>2. Upload Video</h5>
+        <p class="text-muted">Upload a video from your computer.</p>
+
+        <form id="videoUploadForm">
+
+            <input type="file"
+                   id="videoFile"
+                   class="form-control mb-3"
+                   accept=".mp4,.mov,.webm,.mkv"
+                   required>
+
+            <button type="submit"
+                    id="uploadVideoBtn"
+                    class="btn btn-primary">
+
+                <i class="bi bi-cloud-upload"></i>
+                Upload Video
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- 3. Import Video from URL -->
+    <section class="dashboard-section dashboard-area mb-4">
+
+        <h5>3. Import Video from URL</h5>
+        <p class="text-muted">Provide a video URL to import and process.</p>
+
+        <form id="videoUrlForm">
+
+            <input type="url"
+                   id="videoUrl"
+                   class="form-control mb-3"
+                   placeholder="https://..."
+                   required>
+
+            <input type="text"
+                   name="videoname"
+                   id="video_name"
+                   placeholder="Enter video title"
+                   class="form-control mb-3">
+
+            <button type="submit"
+                    class="btn btn-outline-primary"
+                    id="importVideoBtn">
+
+                <i class="bi bi-link"></i>
+                Import Video
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Video Processing Status -->
+    <div id="videoProcessingStatus"
+         class="alert alert-info mt-3 mb-4"
+         style="display:none;">
+
+        <div id="videoProcessingMessage">
+            Preparing video...
+        </div>
+
+        <div class="progress mt-2">
+            <div id="videoProcessingProgress"
+                 class="progress-bar progress-bar-striped progress-bar-animated"
+                 role="progressbar"
+                 style="width:10%;">
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- 4. Video List -->
+    <section class="dashboard-section dashboard-area mb-4">
+
+        <h5>4. My Videos</h5>
+        <p class="text-muted">View and manage your uploaded and imported videos.</p>
+
+        <p id="videoMessage" class="text-muted mb-0"></p>
+
+        <p id="transcriptContent" class="text-muted mb-0"></p>
+
+        <div id="videoList">
+        </div>
+
+        <button type="button"
+                class="btn btn-outline-primary mt-3"
+                id="refreshVideos">
+
+            <i class="bi bi-arrow-clockwise"></i>
+            Refresh Videos
+
+        </button>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block page_scripts %}
+
+{{ super() }}
+
+<script src="{{ url_for('static', path='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', path='js/video.js') }}"></script>
+
+{% endblock %}

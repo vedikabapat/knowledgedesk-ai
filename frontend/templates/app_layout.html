@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% block title %}KnowledgeDesk AI{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="brand-icon">K</span>
+            <span>KnowledgeDesk <small>AI</small></span>
+        </div>
+
+        <div class="sidebar-section">
+            <small class="sidebar-heading">WORKSPACE</small>
+
+            <a href="/dashboard" class="sidebar-link">
+                <i class="bi bi-grid"></i>
+                Dashboard
+            </a>
+
+            <a href="/documents" class="sidebar-link">
+                <i class="bi bi-folder2-open"></i>
+                My Documents
+            </a>
+
+            <a href="/dashboard" class="sidebar-link">
+                <i class="bi bi-cloud-upload"></i>
+                Upload Document
+            </a>
+
+        </div>
+
+        <div class="sidebar-section">
+            <small class="sidebar-heading">ACCOUNT</small>
+
+            <a href="/settings/profile" class="sidebar-link">
+                <i class="bi bi-person"></i>
+                My Profile
+            </a>
+
+            <a href="/settings/security" class="sidebar-link">
+                <i class="bi bi-shield-lock"></i>
+                Security
+            </a>
+
+            <a href="/settings/preferences" class="sidebar-link">
+                <i class="bi bi-sliders"></i>
+                Preferences
+            </a>
+
+            <a href="/settings/notifications" class="sidebar-link">
+                <i class="bi bi-bell"></i>
+                Notifications
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <a href="/help" class="sidebar-link">
+                <i class="bi bi-question-circle"></i>
+                Help & Support
+            </a>
+
+            <button type="button"
+                    class="sidebar-link logout-button"
+                    id="logoutButton">
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+            </button>
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar" id="userAvatar">
+                    U
+                </div>
+
+                <div class="user-info">
+                    <strong id="sidebarUserName">Loading...</strong>
+                    <small id="sidebarUserEmail"></small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="topbar-title">
+                {% block page_heading %}Dashboard{% endblock %}
+            </div>
+
+            <div class="topbar-actions">
+
+                <button type="button" class="btn btn-light">
+                    <i class="bi bi-bell"></i>
+                </button>
+
+                <div class="topbar-user">
+                    <span id="topbarUserName">User</span>
+                    <div class="topbar-avatar" id="topbarAvatar">U</div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="content-area">
+
+            {% block page_content %}
+            {% endblock %}
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block page_scripts %}
+{{ super() }}
+<script src="{{ url_for('static', path='js/layout.js') }}"></script>
+{% endblock %}

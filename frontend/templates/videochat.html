@@ -1,0 +1,126 @@
+```html
+{% extends "app_layout.html" %}
+
+{% block page_heading %}Ask AI{% endblock %}
+
+{% block page_content %}
+
+<div class="container-fluid">
+
+    <div class="row g-3">
+
+        <!-- Video Preview -->
+        <div class="col-lg-7">
+            <div class="card h-100">
+
+                <div class="card-header">
+                    <h6 class="mb-0">Video Preview</h6>
+                </div>
+
+                <div class="card-body">
+
+                    <div id="videoViewer">
+
+                        <div id="videoLoading" class="text-center py-5">
+                            <div class="spinner-border text-primary"></div>
+                            <p class="mt-2 text-muted">
+                                Loading video...
+                            </p>
+                        </div>
+
+                        <!-- Uploaded video -->
+                        <video
+                            id="videoPlayer"
+                            class="w-100"
+                            controls
+                            preload="metadata"
+                            style="display:none; max-height:600px; background:#000;"
+                        >
+                            Your browser does not support video playback.
+                        </video>
+
+                        <!-- YouTube video -->
+                        <iframe
+                            id="youtubePlayer"
+                            class="w-100"
+                            style="display:none; aspect-ratio:16/9;"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Chat -->
+        <div class="col-lg-5">
+            <div class="card h-100">
+
+                <div class="card-header">
+                    <h6 class="mb-0">Ask KnowledgeDesk AI</h6>
+                </div>
+
+                <div class="card-body">
+
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="alert alert-info">
+                            Your video is ready. Ask me anything about it!
+                        </div>
+                    </div>
+
+                    <div id="chatLoading"
+                         class="text-center py-3"
+                         style="display:none;">
+
+                        <div class="spinner-border spinner-border-sm text-primary"></div>
+
+                        <span class="text-muted ms-2">
+                            AI is thinking...
+                        </span>
+
+                    </div>
+
+                    <div id="answerSources" class="answer-sources mt-3"></div>
+
+                    <div class="mt-3">
+
+                        <textarea
+                            id="questionInput"
+                            class="form-control"
+                            rows="3"
+                            maxlength="1000"
+                            placeholder="Ask a question about your video..."
+                        ></textarea>
+
+                        <button
+                            id="askQuestionBtn"
+                            class="btn btn-primary mt-2 w-100"
+                            type="button">
+
+                            <i class="bi bi-send"></i> Ask Question
+
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block page_scripts %}
+{{ super() }}
+
+<script src="{{ url_for('static', path='js/chat.js') }}"></script>
+<script src="{{ url_for('static', path='js/chat-qa.js') }}"></script>
+<script src="{{ url_for('static', path='js/videochat.js') }}"></script>
+
+{% endblock %}
+```
